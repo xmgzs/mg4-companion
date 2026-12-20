@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import android.net.Uri;
 import com.getcapacitor.JSObject;
@@ -59,7 +59,7 @@ public class LeapAuthPlugin extends Plugin {
                             callback = candidate;
                         }
                     }
-                    String html = valid ? "<meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>返回 A10 随行</title><p><a href='intent://ha-auth#Intent;scheme=com.a10mate.app;package=com.a10mate.app;end'>返回 A10 随行</a></p><p>也可以关闭授权窗口返回应用。</p>" : "Not found";
+                    String html = valid ? "<meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>返回 MG4 随行</title><p><a href='intent://ha-auth#Intent;scheme=com.mg4mate.app;package=com.mg4mate.app;end'>返回 MG4 随行</a></p><p>也可以关闭授权窗口返回应用。</p>" : "Not found";
                     byte[] body = html.getBytes(StandardCharsets.UTF_8);
                     String response = "HTTP/1.1 " + (valid ? "200 OK" : "404 Not Found") + "\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nContent-Length: " + body.length + "\r\nConnection: close\r\n\r\n";
                     socket.getOutputStream().write(response.getBytes(StandardCharsets.US_ASCII));

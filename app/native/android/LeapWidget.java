@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -158,7 +158,7 @@ public abstract class LeapWidget extends AppWidgetProvider {
             background(view, R.id.widget_root, dark ? R.drawable.leap_widget_bg_dark : R.drawable.leap_widget_bg);
             background(view, R.id.widget_car, dark ? R.drawable.leap_widget_active_dark : R.drawable.leap_widget_active);
             icon(view, R.id.widget_car, R.drawable.leap_widget_icon_car, accent);
-            text(view, R.id.widget_name, "A10 随行", ink);
+            text(view, R.id.widget_name, "MG4 随行", ink);
             text(view, R.id.widget_prompt, "打开应用同步车况", muted);
             if (!preview) view.setOnClickPendingIntent(R.id.widget_root, openApp(context));
             return view;
@@ -405,7 +405,7 @@ public abstract class LeapWidget extends AppWidgetProvider {
     }
 
     private static PendingIntent openLocation(Context context) {
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("com.a10mate.app://widget/action?action=location"), context, MainActivity.class);
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("com.mg4mate.app://widget/action?action=location"), context, MainActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         return PendingIntent.getActivity(context, 1, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }

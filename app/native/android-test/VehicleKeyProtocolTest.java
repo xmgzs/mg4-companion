@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import static org.junit.Assert.*;
 
@@ -8,7 +8,7 @@ import android.content.SharedPreferences;
 import android.util.Base64;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
-import com.a10mate.app.VehicleKeyProtocol.Zone;
+import com.mg4mate.app.VehicleKeyProtocol.Zone;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;

@@ -66,7 +66,7 @@ info = Xcodeproj::Plist.read_from_path(info_path)
 info['UISupportedInterfaceOrientations'] = ['UIInterfaceOrientationPortrait']
 info['UISupportedInterfaceOrientations~ipad'] = ['UIInterfaceOrientationPortrait']
 info['UIRequiresFullScreen'] = true
-info['CFBundleURLTypes'] = [{ 'CFBundleURLName' => 'com.a10mate.app', 'CFBundleURLSchemes' => ['com.a10mate.app'] }]
+info['CFBundleURLTypes'] = [{ 'CFBundleURLName' => 'com.mg4mate.app', 'CFBundleURLSchemes' => ['com.mg4mate.app'] }]
 info['UIApplicationShortcutItems'] = [
   ['unlock', '解锁', 'lock.open'],
   ['climate', '空调', 'snowflake'],
@@ -74,7 +74,7 @@ info['UIApplicationShortcutItems'] = [
   ['find', '鸣笛寻车', 'speaker.wave.2']
 ].map do |action, title, symbol|
   {
-    'UIApplicationShortcutItemType' => "com.a10mate.app.launcher.#{action}",
+    'UIApplicationShortcutItemType' => "com.mg4mate.app.launcher.#{action}",
     'UIApplicationShortcutItemTitle' => title,
     'UIApplicationShortcutItemIconSymbolName' => symbol
   }
@@ -95,7 +95,7 @@ if host && !host.empty?
 end
 info['NSAppTransportSecurity'] = ats
 Xcodeproj::Plist.write_to_path(info, info_path)
-groups = { 'com.apple.security.application-groups' => ['group.com.a10mate.app'] }
+groups = { 'com.apple.security.application-groups' => ['group.com.mg4mate.app'] }
 Xcodeproj::Plist.write_to_path(groups, File.join(project_root, 'App', 'LeapMore.entitlements'))
 
 widget_folder = File.join(project_root, 'LeapWidget')
@@ -104,7 +104,7 @@ widget_sources = ['LeapWidget.swift', 'QuickVehicleControls.swift'] + shared_wid
 widget_sources.each { |name| FileUtils.cp(File.join(native, name), widget_folder) }
 Xcodeproj::Plist.write_to_path(groups, File.join(widget_folder, 'LeapWidget.entitlements'))
 Xcodeproj::Plist.write_to_path({
-  'CFBundleDisplayName' => 'A10 随行',
+  'CFBundleDisplayName' => 'MG4 随行',
   'CFBundleName' => '$(PRODUCT_NAME)',
   'CFBundleIdentifier' => '$(PRODUCT_BUNDLE_IDENTIFIER)',
   'CFBundleExecutable' => '$(EXECUTABLE_NAME)',
@@ -142,7 +142,7 @@ widget.resources_build_phase.add_file_reference(catalog, true)
     else
       settings['CODE_SIGN_ENTITLEMENTS'] = 'LeapWidget/LeapWidget.entitlements'
       settings['INFOPLIST_FILE'] = 'LeapWidget/Info.plist'
-      settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.a10mate.app.widget'
+      settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.mg4mate.app.widget'
       settings['PRODUCT_NAME'] = '$(TARGET_NAME)'
       settings['APPLICATION_EXTENSION_API_ONLY'] = 'YES'
       settings['SKIP_INSTALL'] = 'YES'

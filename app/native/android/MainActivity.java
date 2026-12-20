@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import android.os.Bundle;
 import android.content.ComponentName;

@@ -13,12 +13,12 @@ import type { UpdateChannelConfig } from './updateChannel';
  */
 
 // <public-key>
-const generatedPublicKeySpki = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoQrV6fySJs3y4wW0bRNfI2U+zXW5MvkItHHNOZnKB8QktSLilhwiufmufslhIltGes6te+WI3U59vDeDjdhDRYz1yc1fTRhtD9glRNLYgwfNFPcXrpYuB2NPmrrVp3Ve8p0ZcusgdpJeMeSDFHqfIZhm8LneiR4jO4gSapN8sgsN9E5TwVy/eDtDKE6lyN4BE2egl8G+hy9qRoRz9SclLWjuv0vt5NmtnfzGSm+WQx94e+oldg9lvTE/4r+HPyYx0qJdJx5+cFBGcMol58e79A57xWQc01ThsA+cmfuwmgj0AdHurfjvXOXTJBQTimiLaQqojfmq9PaR0IXEYocaOQIDAQAB';
+const generatedPublicKeySpki = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvyQTj1RClBTHyshHBXClbcVhOArCSE6e9ES1HG/OOivvC9/se8jLj1tRWxTuG1Alk9KNc3xpmqvh+Vjy/3Jz5f8sbAyt9qNB5Gbv6R/VnzOWd59bAkCijVHKAcOOeoT8IR2Bwsjo/4DoWCazKFxEKmxAeBf0eFLxqDiuHx7U2rkelhfqay6lYm2zAqB700j7O0Mhth9CCT0eq6UI4TLi8Pl+dRo2l45DaUTALGPypfBTmvkJDk3ksnobZkegBMF6tH3sw5SzwNMFq4tFwZl4XRERn7Yh7NqfwVgdv8nYXtqWxuQhO2jfEUJP+SHm3bjakAt2bicgq7IYnY+7Ju+eQwIDAQAB';
 // </public-key>
 
 const env = import.meta.env;
-const repository = String(env.VITE_UPDATE_REPOSITORY ?? 'YOUR_GITHUB_OWNER/mg4-companion').trim();
-const giteeRepository = String(env.VITE_UPDATE_GITEE_REPOSITORY ?? 'YOUR_GITEE_OWNER/mg4-companion').trim();
+const repository = String(env.VITE_UPDATE_REPOSITORY ?? 'xmgzs/mg4-companion').trim();
+const giteeRepository = String(env.VITE_UPDATE_GITEE_REPOSITORY ?? 'wwl716/mg4-companion').trim();
 const branch = String(env.VITE_UPDATE_BRANCH ?? 'main').trim();
 // 主清单源：Gitee（国内访问快），备用：GitHub raw + gh-proxy 镜像
 const giteeManifest = 'https://gitee.com/' + giteeRepository + '/raw/' + branch + '/latest.json';

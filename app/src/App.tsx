@@ -67,7 +67,7 @@ function NativeLinks() {
     let receivedWidgetLink = false;
     let lastUrl = '', lastOpen = 0;
     const open = (url: string) => {
-      const prefix = 'com.a10mate.app://widget/';
+      const prefix = 'com.mg4mate.app://widget/';
       if (!url.startsWith(prefix)) return;
       const now = Date.now();
       if (lastUrl === url && now - lastOpen < 400) return;
@@ -109,8 +109,8 @@ function NativeLinks() {
         if (document.hidden || running) return;
         running = true;
         void widgetBridge.take().then(({ action, target }) => {
-          if (action && target) open('com.a10mate.app://widget/quick?' + new URLSearchParams({ action, target }));
-          else if (action) open('com.a10mate.app://widget/action?action=' + encodeURIComponent(action));
+          if (action && target) open('com.mg4mate.app://widget/quick?' + new URLSearchParams({ action, target }));
+          else if (action) open('com.mg4mate.app://widget/action?action=' + encodeURIComponent(action));
         }).catch(() => {}).finally(() => { running = false; });
       };
       const timer = setInterval(take, 1250);

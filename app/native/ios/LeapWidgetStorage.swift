@@ -2,7 +2,7 @@ import Foundation
 
 enum LeapWidgetStorage {
     static let group: String? = {
-        let original = "group.com.a10mate.app"
+        let original = "group.com.mg4mate.app"
         var candidates = [original]
         // SideStore appends the signing team's ID to both the app ID and the App Group.
         // Read the containing app's ID in the extension too. Re-signers may rename the extension independently.

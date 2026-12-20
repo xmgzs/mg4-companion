@@ -57,7 +57,7 @@ function installFixture() {
   const emitNative = (event, payload) => {
     for (const listener of listeners.values()) if (listener.event === event) listener.cb(payload);
   };
-  window.openLauncher = action => emitNative('appUrlOpen', { url: 'com.a10mate.app://widget/launcher?action=' + action });
+  window.openLauncher = action => emitNative('appUrlOpen', { url: 'com.mg4mate.app://widget/launcher?action=' + action });
   window.glassNavigationUpdates = [];
   window.selectSystemTab = index => emitNative('systemTabSelected', { index });
   let shortcut;

@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -27,7 +27,7 @@ public class LeapRecordingService extends Service {
     static final String CHANNEL = "leapmore-vehicle-recording";
     static final String RESUME_CHANNEL = "leapmore-recording-timeout";
     static final int RESUME_NOTIFICATION = 209;
-    private static final String STOP = "com.a10mate.app.STOP_RECORDING";
+    private static final String STOP = "com.mg4mate.app.STOP_RECORDING";
     private static WeakReference<LeapRecorderPlugin> owner = new WeakReference<>(null);
     private static volatile LeapRecordingService running;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -202,7 +202,7 @@ public class LeapRecordingService extends Service {
             getSystemService(NotificationManager.class).cancel(RESUME_NOTIFICATION);
             if (wakeLock == null) {
                 PowerManager power = getSystemService(PowerManager.class);
-                wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "A10 随行:VehicleRecording");
+                wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MG4 随行:VehicleRecording");
                 wakeLock.acquire();
             }
             LeapRecorderPlugin plugin = owner.get();
@@ -353,8 +353,8 @@ public class LeapRecordingService extends Service {
         } else
             builder = new Notification.Builder(this);
         return builder.setSmallIcon(android.R.drawable.ic_popup_sync)
-            .setContentTitle("A10 随行 正在后台查询车况")
-            .setContentText("使用零跑云车况记录车辆行程")
+            .setContentTitle("MG4 随行 正在后台查询车况")
+            .setContentText("使用 MG4 车况记录车辆行程")
             .setContentIntent(open)
             .setOngoing(true)
             .addAction(new Notification.Action.Builder(null, "停止后台记录", stop).build())
@@ -380,7 +380,7 @@ public class LeapRecordingService extends Service {
         manager.notify(RESUME_NOTIFICATION, new Notification.Builder(this, RESUME_CHANNEL)
             .setSmallIcon(android.R.drawable.ic_popup_sync)
             .setContentTitle(title)
-            .setContentText("后台记录已达 6 小时上限。点此打开 A10 随行，继续采集当前车辆的车况。")
+            .setContentText("后台记录已达 6 小时上限。点此打开 MG4 随行，继续采集当前车辆的车况。")
             .setContentIntent(open)
             .setAutoCancel(true)
             .addAction(new Notification.Action.Builder(null, title, open).build())

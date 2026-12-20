@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import android.net.Uri;
 import android.os.Handler;
@@ -21,7 +21,7 @@ import org.json.JSONObject;
 
 @CapacitorPlugin(name = "LeapCheckIn")
 public final class LeapCheckInPlugin extends Plugin {
-    private static final String PAGE = "https://apptec.leapmotor.com/lpv/user-level/my-level.html";
+    private static final String PAGE = "https://www.saicmg.com/";
     private WebView page;
     private String run, script;
 

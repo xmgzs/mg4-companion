@@ -213,10 +213,10 @@ export function placeDistance(origin: Point, point: Point) {
 
 export async function openWalkingDirections(point: Point, title: string, useApple = false) {
   if (useApple) return appleMap.navigate({ lat: point.lat, lon: point.lon, title, mode: 'walk' });
-  const target = { dlat: point.lat.toFixed(6), dlon: point.lon.toFixed(6), dname: title, sourceApplication: 'A10 随行', dev: '0', t: '2' };
+  const target = { dlat: point.lat.toFixed(6), dlon: point.lon.toFixed(6), dname: title, sourceApplication: 'MG4 随行', dev: '0', t: '2' };
   const platform = Capacitor.getPlatform();
   const app = (platform === 'ios' ? 'iosamap://path?' : 'amapuri://route/plan/?') + new URLSearchParams(target);
-  const web = 'https://uri.amap.com/navigation?' + new URLSearchParams({ to: `${target.dlon},${target.dlat}`, mode: 'walk', src: 'A10 随行',
+  const web = 'https://uri.amap.com/navigation?' + new URLSearchParams({ to: `${target.dlon},${target.dlat}`, mode: 'walk', src: 'MG4 随行',
     callnative: Capacitor.isNativePlatform() ? '0' : '1' });
   if (Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('LeapSettings')) {
     await nativeSettings.openAmap({ app, web });
@@ -226,10 +226,10 @@ export async function openWalkingDirections(point: Point, title: string, useAppl
 /** 驾车前往充电站等目的地；与步行导航共用高德/系统地图选择逻辑。 */
 export async function openDrivingDirections(point: Point, title: string, useApple = false) {
   if (useApple) return appleMap.navigate({ lat: point.lat, lon: point.lon, title, mode: 'drive' });
-  const target = { dlat: point.lat.toFixed(6), dlon: point.lon.toFixed(6), dname: title, sourceApplication: 'A10 随行', dev: '0', t: '0' };
+  const target = { dlat: point.lat.toFixed(6), dlon: point.lon.toFixed(6), dname: title, sourceApplication: 'MG4 随行', dev: '0', t: '0' };
   const platform = Capacitor.getPlatform();
   const app = (platform === 'ios' ? 'iosamap://path?' : 'amapuri://route/plan/?') + new URLSearchParams(target);
-  const web = 'https://uri.amap.com/navigation?' + new URLSearchParams({ to: `${target.dlon},${target.dlat}`, mode: 'car', src: 'A10 随行',
+  const web = 'https://uri.amap.com/navigation?' + new URLSearchParams({ to: `${target.dlon},${target.dlat}`, mode: 'car', src: 'MG4 随行',
     callnative: Capacitor.isNativePlatform() ? '0' : '1' });
   if (Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('LeapSettings')) {
     await nativeSettings.openAmap({ app, web });

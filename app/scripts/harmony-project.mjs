@@ -65,7 +65,7 @@ edit(entry + '/module.json5', source => {
 });
 writeFileSync(entry + '/resources/base/profile/leap_widget.json', JSON.stringify({
   forms: [{
-    name: 'LeapMoreVehicle', displayName: 'A10 随行 车辆', description: '查看车辆续航、充电与车况',
+    name: 'LeapMoreVehicle', displayName: 'MG4 随行 车辆', description: '查看车辆续航、充电与车况',
     src: './ets/widget/WidgetCard.ets', uiSyntax: 'arkts', isDynamic: true, isDefault: true,
     updateEnabled: true, updateDuration: 1, defaultDimension: '2*4', supportDimensions: ['2*2', '2*4', '4*4'],
   }],

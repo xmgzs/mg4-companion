@@ -11,7 +11,7 @@ enum DirectQuickVault {
     }
     static func query(_ key: String) -> [String: Any] {
         var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "com.a10mate.app.vault", kSecAttrAccount as String: key]
+            kSecAttrService as String: "com.mg4mate.app.vault", kSecAttrAccount as String: key]
         if supported(key), let group = LeapWidgetStorage.group { q[kSecAttrAccessGroup as String] = group }
         return q
     }
@@ -24,7 +24,7 @@ enum DirectQuickVault {
         defer { migrationLock.unlock() }
         if migrated { return }
         guard let group = LeapWidgetStorage.group else { return }
-        let base: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "com.a10mate.app.vault"]
+        let base: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "com.mg4mate.app.vault"]
         let find = base.merging([kSecReturnAttributes as String: true, kSecMatchLimit as String: kSecMatchLimitAll]) { _, new in new }
         var result: CFTypeRef?
         let status = SecItemCopyMatching(find as CFDictionary, &result)

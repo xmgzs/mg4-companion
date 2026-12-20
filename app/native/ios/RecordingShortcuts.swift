@@ -53,7 +53,7 @@ struct RecordingShortcutRequest {
         let id = UUID().uuidString
         let timeout = Task {
             try await Task.sleep(for: .seconds(25))
-            current?.finish(id: id, error: "未能读取手机记录状态，请打开 A10 随行 检查记录数据源")
+            current?.finish(id: id, error: "未能读取手机记录状态，请打开 MG4 随行 检查记录数据源")
         }
         defer { timeout.cancel() }
         return try await withTaskCancellationHandler {

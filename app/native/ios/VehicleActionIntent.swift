@@ -3,7 +3,7 @@ import Foundation
 
 @available(iOS 17.0, *)
 struct VehicleActionIntent: AppIntent {
-    static var title: LocalizedStringResource = "打开 A10 随行 控车确认"
+    static var title: LocalizedStringResource = "打开 MG4 随行 控车确认"
     static let isDiscoverable = false
     static var openAppWhenRun = true
     @Parameter(title: "操作") var action: String

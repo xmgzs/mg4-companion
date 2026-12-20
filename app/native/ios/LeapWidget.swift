@@ -118,7 +118,7 @@ private struct Card: View {
         } else if small, #available(iOSApplicationExtension 17.0, *), permitted == true, !entry.stale {
             Button(intent: VehicleActionIntent(key)) { label }.buttonStyle(.plain)
         } else if !small, permitted == true, !entry.stale,
-                  let url = URL(string: "com.a10mate.app://widget/action?action=" + key) {
+                  let url = URL(string: "com.mg4mate.app://widget/action?action=" + key) {
             Link(destination: url) { label }
         } else { label.opacity(0.52) }
     }
@@ -138,7 +138,7 @@ private struct Card: View {
 
     private var header: some View {
         HStack(spacing: small ? 3 : 5) {
-            Text(item.vehicleName ?? "A10 随行")
+            Text(item.vehicleName ?? "MG4 随行")
                 .font(.system(size: small ? 11 : 14, weight: .semibold)).minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if sentryActive {
@@ -230,7 +230,7 @@ private struct Card: View {
     private var location: some View {
         let example = item.simulated == true
         let map = item.mapImage.flatMap { Data(base64Encoded: $0) }.flatMap { UIImage(data: $0) }
-        return Link(destination: URL(string: "com.a10mate.app://widget/action?action=location")!) {
+        return Link(destination: URL(string: "com.mg4mate.app://widget/action?action=location")!) {
             GeometryReader { bounds in
                 ZStack(alignment: .bottomLeading) {
                     if let map {
@@ -303,7 +303,7 @@ private struct Card: View {
                 .foregroundStyle(accent)
                 .frame(width: 42, height: 42)
                 .background(selected, in: RoundedRectangle(cornerRadius: 12))
-            Text("A10 随行").font(.system(size: 15, weight: .semibold))
+            Text("MG4 随行").font(.system(size: 15, weight: .semibold))
             Text("打开应用同步车况").font(.system(size: 12)).foregroundStyle(muted)
         }
         .lineLimit(1).minimumScaleFactor(0.75)
@@ -317,7 +317,7 @@ private struct Card: View {
         }
         .foregroundStyle(ink)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .widgetURL(URL(string: "com.a10mate.app://widget/action?action=open"))
+        .widgetURL(URL(string: "com.mg4mate.app://widget/action?action=open"))
         if #available(iOSApplicationExtension 17.0, *) {
             content.containerBackground(background, for: .widget)
         } else { content.background(background) }
@@ -327,7 +327,7 @@ private struct Card: View {
 struct LeapMoreWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "LeapMoreVehicle", provider: Provider()) { entry in Card(entry: entry) }
-            .configurationDisplayName("A10 随行 车辆")
+            .configurationDisplayName("MG4 随行 车辆")
             .description("在桌面查看续航、充电与车况。")
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
             .contentMarginsDisabled()

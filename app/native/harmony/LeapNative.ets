@@ -388,7 +388,7 @@ export class LeapAuth extends CapacitorPlugin {
           if (ok) this.callback = uri.href;
         } catch {}
       }
-      const html = ok ? '<meta charset=utf-8><title>返回 A10 随行</title><p>授权完成，请返回 A10 随行。</p>' : 'Not found';
+      const html = ok ? '<meta charset=utf-8><title>返回 MG4 随行</title><p>授权完成，请返回 MG4 随行。</p>' : 'Not found';
       const size = utf8.encodeInto(html).length;
       const packet = 'HTTP/1.1 ' + (ok ? '200 OK' : '404 Not Found') + '\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: ' + size + '\r\nConnection: close\r\n\r\n' + html;
       client.send({ data: packet }).catch(() => {}).finally(() => {

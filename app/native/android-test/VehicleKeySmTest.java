@@ -1,10 +1,10 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import static org.junit.Assert.*;
 
 import android.util.Base64;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
-import com.a10mate.app.VehicleKeyProtocol.Zone;
+import com.mg4mate.app.VehicleKeyProtocol.Zone;
 import java.math.BigInteger;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;

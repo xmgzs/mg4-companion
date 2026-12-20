@@ -281,7 +281,7 @@ final class LeapAuthPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             let html = valid ? """
             <meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-            <title>返回 A10 随行</title><p><a href="com.a10mate.app://ha-auth">返回 A10 随行</a></p>
+            <title>返回 MG4 随行</title><p><a href="com.mg4mate.app://ha-auth">返回 MG4 随行</a></p>
             """ : "Not found"
             let response = "HTTP/1.1 \(valid ? "200 OK" : "404 Not Found")\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nContent-Length: \(html.utf8.count)\r\nConnection: close\r\n\r\n" + html
             connection.send(content: Data(response.utf8), completion: .contentProcessed { _ in connection.cancel() })

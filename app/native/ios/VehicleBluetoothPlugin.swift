@@ -152,7 +152,7 @@ private struct VehicleKeyEnrollment: Codable {
     var confirmedZone: VehicleKeyZone { appliedZone ?? .standard }
 
     private static let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "com.a10mate.app.passive-bluetooth-key", kSecAttrAccount as String: "enrollment"]
+        kSecAttrService as String: "com.mg4mate.app.passive-bluetooth-key", kSecAttrAccount as String: "enrollment"]
 
     var status: [String: Any] {
         ["vin": identity.vin, "accountId": identity.account, "enabled": true,
@@ -305,7 +305,7 @@ private final class IOSVehicleKeyConnection: NSObject, @preconcurrency CBCentral
         guard central == nil else { return }
         central = CBCentralManager(delegate: self, queue: .main, options: [
             CBCentralManagerOptionShowPowerAlertKey: false,
-            CBCentralManagerOptionRestoreIdentifierKey: "com.a10mate.app.vehicle-key"
+            CBCentralManagerOptionRestoreIdentifierKey: "com.mg4mate.app.vehicle-key"
         ])
     }
 
@@ -511,7 +511,7 @@ private final class IOSVehicleKeyConnection: NSObject, @preconcurrency CBCentral
                 else { scan(link, central: central) }
             }
         case .poweredOff: close("请先开启 iPhone 蓝牙。", retry: false)
-        case .unauthorized: close("请在 iPhone 设置中允许 A10 随行 使用蓝牙。", retry: false)
+        case .unauthorized: close("请在 iPhone 设置中允许 MG4 随行 使用蓝牙。", retry: false)
         case .unsupported: close("此设备无法使用低功耗蓝牙。", retry: false)
         case .resetting:
             if link?.phase != .starting { close("蓝牙已重置。", retry: false) }

@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import android.app.AlertDialog;
 import android.app.PendingIntent;
@@ -67,7 +67,7 @@ public abstract class VehicleTile extends TileService {
     }
 
     static Intent settings(Context context, Action action) {
-        Uri.Builder uri = Uri.parse("com.a10mate.app://widget/configure").buildUpon();
+        Uri.Builder uri = Uri.parse("com.mg4mate.app://widget/configure").buildUpon();
         if (action != null) uri.appendQueryParameter("slot", action.key);
         return launch(context, uri.build());
     }

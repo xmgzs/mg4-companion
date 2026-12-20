@@ -1,8 +1,8 @@
-# 从源码构建 A10 随行
+# 从源码构建 MG4 随行
 
-A10 随行（A10 Companion）是基于开源项目 [LeapMore](https://github.com/MiRaToo/LeapMore) 修改的零跑 A10 专属车联助手（GPL-3.0-only）。应用使用 React、TypeScript 和 Vite，Android 与 iOS 使用 Capacitor，鸿蒙使用 OpenHarmony Capacitor 适配器。构建会从 `native/` 生成平台工程。
+MG4 随行（MG4 Companion）是基于开源项目 [LeapMore](https://github.com/MiRaToo/LeapMore) 修改的名爵 MG4 专属车联助手（GPL-3.0-only）。应用使用 React、TypeScript 和 Vite，Android 与 iOS 使用 Capacitor，鸿蒙使用 OpenHarmony Capacitor 适配器。构建会从 `native/` 生成平台工程。
 
-与上游的差异、A10 专属功能与自建更新通道分别见仓库根目录的 `docs/a10.md` 与 `docs/update-channel.md`，修改清单与 GPL 归属见 `NOTICE.md`。
+与上游的差异、MG4 专属功能与自建更新通道分别见仓库根目录的 `docs/a10.md` 与 `docs/update-channel.md`，修改清单与 GPL 归属见 `NOTICE.md`。
 
 ## 安装依赖和本地预览
 
@@ -21,11 +21,11 @@ pnpm dev --port 5175
 
 ## 更新通道配置
 
-应用内「我的 → 关于 A10 随行」的「检查更新」读取自建更新通道（签名清单 + SHA-256 校验），不再检查上游仓库。相关开关：
+应用内「我的 → 关于 MG4 随行」的「检查更新」读取自建更新通道（签名清单 + SHA-256 校验），不再检查上游仓库。相关开关：
 
 | 变量 | 作用 | 默认值 |
 | --- | --- | --- |
-| `VITE_UPDATE_REPOSITORY` | 承载 `latest.json` 与 Release 安装包的 GitHub 仓库，格式 `所有者/仓库名` | `YOUR_GITHUB_USER/a10-updates`（占位，未配置时界面显示引导） |
+| `VITE_UPDATE_REPOSITORY` | 承载 `latest.json` 与 Release 安装包的 GitHub 仓库，格式 `所有者/仓库名` | `xmgzs/mg4-companion`（占位，未配置时界面显示引导） |
 | `VITE_UPDATE_BRANCH` | 清单所在分支 | `main` |
 | `VITE_UPDATE_PUBLIC_KEY` | 覆盖内置的 RSA 公钥（Base64 SPKI） | 由 `tools/update-channel/keygen.mjs --write-config` 写入的 `generatedPublicKeySpki` |
 | `VITE_UPDATE_MANIFEST_URLS` | 逗号分隔的清单地址，优先于仓库拼接，供 QA/内网测试 | 空 |
@@ -35,7 +35,7 @@ pnpm dev --port 5175
 ```sh
 # 在仓库根目录
 node tools/update-channel/keygen.mjs --write-config          # 首次生成 RSA-2048 密钥对并回填公钥
-cd app && VITE_UPDATE_REPOSITORY=your-name/a10-updates pnpm build
+cd app && VITE_UPDATE_REPOSITORY=xmgzs/mg4-companion pnpm build
 ```
 
 ## Android
@@ -53,17 +53,17 @@ cd android
 也可以让 `native:android` 直接注入 release 签名配置，产物为已签名的 `app/android/app/build/outputs/apk/release/app-release.apk`：
 
 ```sh
-export A10_ANDROID_KEYSTORE=/绝对路径/a10-release.jks
-export A10_ANDROID_KEYSTORE_PASSWORD=你的密钥库口令
-export A10_ANDROID_KEY_ALIAS=a10
-export A10_ANDROID_KEY_PASSWORD=你的密钥口令        # 缺省同密钥库口令
+export MG4_ANDROID_KEYSTORE=/绝对路径/mg4-release.jks
+export MG4_ANDROID_KEYSTORE_PASSWORD=你的密钥库口令
+export MG4_ANDROID_KEY_ALIAS=a10
+export MG4_ANDROID_KEY_PASSWORD=你的密钥口令        # 缺省同密钥库口令
 pnpm native:android
 cd android && ./gradlew :app:assembleRelease
 ```
 
-未设置 `A10_ANDROID_KEYSTORE` 时生成的 release APK 不签名，需自行签名后再分发。密钥库、口令与 `tools/update-channel/secrets/` 都已被 `.gitignore` 忽略，不要提交；发布更新清单时 `versionCode` 取 APK 内的 `buildNumber`。
+未设置 `MG4_ANDROID_KEYSTORE` 时生成的 release APK 不签名，需自行签名后再分发。密钥库、口令与 `tools/update-channel/secrets/` 都已被 `.gitignore` 忽略，不要提交；发布更新清单时 `versionCode` 取 APK 内的 `buildNumber`。
 
-应用 ID 与 Gradle namespace 为 `com.a10mate.app`，应用名为「A10 随行」，`versionCode` / `versionName` 来自 `app/package.json` 的 `buildNumber` / `version`。若 `services.gradle.org` 不可达，可把 `android/gradle/wrapper/gradle-wrapper.properties` 的 `distributionUrl` 换成镜像（例如 `https://mirrors.cloud.tencent.com/gradle/gradle-8.14.3-all.zip`），或在已安装 Gradle 8.14.3 时直接运行 `gradle :app:assembleDebug`。
+应用 ID 与 Gradle namespace 为 `com.mg4mate.app`，应用名为「MG4 随行」，`versionCode` / `versionName` 来自 `app/package.json` 的 `buildNumber` / `version`。若 `services.gradle.org` 不可达，可把 `android/gradle/wrapper/gradle-wrapper.properties` 的 `distributionUrl` 换成镜像（例如 `https://mirrors.cloud.tencent.com/gradle/gradle-8.14.3-all.zip`），或在已安装 Gradle 8.14.3 时直接运行 `gradle :app:assembleDebug`。
 
 ## iOS
 
@@ -71,15 +71,15 @@ cd android && ./gradlew :app:assembleRelease
 
 完成原生同步后，可在 `app/` 执行 `bash tests/ios-sm/check.sh`，用模拟证书和 Bouncy Castle 应答端测试 iOS 钥匙。需要 JDK 17 或以上版本。脚本默认使用 Gradle 缓存中的 `bcprov-jdk18on-1.87.jar`，也可用 `BCPROV_JAR` 指定路径。
 
-准备 Xcode 26 或以上版本、iOS 26 或以上 SDK，并安装 Ruby 的 `xcodeproj` gem。执行 `pnpm native:ios` 后，用 Xcode 打开 `app/ios/App/App.xcodeproj`。为 App 和桌面卡片扩展选择同一签名团队及可用的 App Group，再编译安装。默认 App Group 为 `group.com.a10mate.app`，Bundle ID 为 `com.a10mate.app`。个人团队构建时可按自己的签名配置调整 Bundle ID 和 App Group。
+准备 Xcode 26 或以上版本、iOS 26 或以上 SDK，并安装 Ruby 的 `xcodeproj` gem。执行 `pnpm native:ios` 后，用 Xcode 打开 `app/ios/App/App.xcodeproj`。为 App 和桌面卡片扩展选择同一签名团队及可用的 App Group，再编译安装。默认 App Group 为 `group.com.mg4mate.app`，Bundle ID 为 `com.mg4mate.app`。个人团队构建时可按自己的签名配置调整 Bundle ID 和 App Group。
 
-执行 `pnpm package:ios` 生成一个真机侧载包 `ios/build/A10Companion-v<版本>-ios.ipa`。该文件带有临时签名，保留主应用与桌面小组件共享车况所需的 App Group。
+执行 `pnpm package:ios` 生成一个真机侧载包 `ios/build/MG4Companion-v<版本>-ios.ipa`。该文件带有临时签名，保留主应用与桌面小组件共享车况所需的 App Group。
 
 iPhone 和 iPad 在所有受支持的系统版本上使用 UIKit 原生标签栏。玻璃效果和降低透明度等辅助功能由系统处理。「行程」和「充电」共用「记录」入口。
 
 Android 默认使用轻量底栏，可在「我的 → 应用外观 → 底部导航」启用液态玻璃。设备会保留用户选择。鸿蒙使用轻量底栏。网页预览可在「我的 → 实验功能」切换玻璃效果。
 
-使用 SideStore 导入 IPA 时选择「Keep App Extensions」，让主应用和小组件一起重签。安装后打开 A10 随行 同步一次车况，再添加小组件。使用 LiveContainer 可导入同一文件运行主应用，容器内的小组件无法注册到系统桌面。[LiveContainer 官方说明](https://github.com/LiveContainer/livecontainer.github.io/blob/main/docs/faq.md)
+使用 SideStore 导入 IPA 时选择「Keep App Extensions」，让主应用和小组件一起重签。安装后打开 MG4 随行 同步一次车况，再添加小组件。使用 LiveContainer 可导入同一文件运行主应用，容器内的小组件无法注册到系统桌面。[LiveContainer 官方说明](https://github.com/LiveContainer/livecontainer.github.io/blob/main/docs/faq.md)
 
 ## 鸿蒙
 

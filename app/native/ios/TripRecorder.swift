@@ -41,8 +41,8 @@ private final class CloudTripSampler {
 @available(iOS 26.0, *)
 final class TripRecorder {
     static let shared = TripRecorder()
-    private let activityTitle = "A10 随行 正在记录行程和充电"
-    private let identifier = (Bundle.main.bundleIdentifier ?? "com.a10mate.app") + ".trip.manual"
+    private let activityTitle = "MG4 随行 正在记录行程和充电"
+    private let identifier = (Bundle.main.bundleIdentifier ?? "com.mg4mate.app") + ".trip.manual"
     private let queue = DispatchQueue(label: "com.leapmore.trip.samples", qos: .utility)
     private var registered = false
     private var store: TripRecordingStore?

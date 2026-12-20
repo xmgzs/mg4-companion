@@ -1,6 +1,6 @@
 {
-  "name": "A10 随行",
-  "short_name": "A10 随行",
+  "name": "MG4 随行",
+  "short_name": "MG4 随行",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait-primary",

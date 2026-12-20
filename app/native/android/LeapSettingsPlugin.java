@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import android.Manifest;
 import android.app.Activity;
@@ -292,7 +292,7 @@ public class LeapSettingsPlugin extends Plugin {
 
     @PluginMethod
     public void saveRewardImage(PluginCall call) {
-        chooseDocument(call, "A10 随行-微信赞赏码.png", "image/png");
+        chooseDocument(call, "MG4 随行-分享图片.png", "image/png");
     }
 
     @PluginMethod

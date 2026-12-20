@@ -167,7 +167,7 @@ export function Diagnostics({ platform }: { platform: string }) {
             {check.nativeStep && nativeSteps[check.nativeStep] && ' · ' + nativeSteps[check.nativeStep]}
             {check.nativeReason && nativeReasons[check.nativeReason] && ' · ' + nativeReasons[check.nativeReason]}</dd></div>;
         })}</dl>
-        <p className="tiny muted">{networkReport.environment.os} · A10 随行 {networkReport.environment.version}
+        <p className="tiny muted">{networkReport.environment.os} · MG4 随行 {networkReport.environment.version}
           {networkReport.environment.webViewVersion && ' · WebView ' + networkReport.environment.webViewVersion}</p>
       </details>}
     </Section>

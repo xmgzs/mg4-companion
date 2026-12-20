@@ -1,5 +1,6 @@
 # 依赖与构建产物
 app/node_modules/
+tools/node_modules/
 app/dist/
 app/android/
 app/ios/

@@ -26,7 +26,7 @@ if (platform === 'android') {
   if (!existsSync('android/app')) js(cap, 'add', 'android');
   js(cap, 'sync', 'android');
   const main = 'android/app/src/main';
-  cpSync('native/android', main + '/java/com/a10mate/app', {
+  cpSync('native/android', main + '/java/com/mg4mate/app', {
     recursive: true, filter: source => !source.includes('/res') && !source.endsWith('.xml'),
   });
   const t03 = JSON.parse(readFileSync('src/data/cloud/t03-signals.json', 'utf8'));
@@ -35,13 +35,13 @@ if (platform === 'android') {
     telemetry: [...Object.keys(t03.aliases), ...t03.additional],
     switches: [...t03.boolean, ...t03.boolean.flatMap(key => t03.aliases[key] ?? [])],
   };
-  writeFileSync(main + '/java/com/a10mate/app/T03Signals.java',
-    'package com.a10mate.app;\n// Generated from t03-signals.json by native.mjs.\nfinal class T03Signals {\n' +
+  writeFileSync(main + '/java/com/mg4mate/app/T03Signals.java',
+    'package com.mg4mate.app;\n// Generated from t03-signals.json by native.mjs.\nfinal class T03Signals {\n' +
     Object.entries(columns).map(([name, keys]) => '    static final String ' + name + ' = ' + JSON.stringify(keys.join(' ')) + ';\n').join('') + '}\n');
   // Capacitor leaves its template package in the generated instrumentation smoke test.
   const smokeTest = 'android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java';
-  if (existsSync(smokeTest)) edit(smokeTest, java => java.replace('"com.getcapacitor.app"', '"com.a10mate.app"'));
-  cpSync('native/android-test', 'android/app/src/androidTest/java/com/a10mate/app', { recursive: true });
+  if (existsSync(smokeTest)) edit(smokeTest, java => java.replace('"com.getcapacitor.app"', '"com.mg4mate.app"'));
+  cpSync('native/android-test', 'android/app/src/androidTest/java/com/mg4mate/app', { recursive: true });
   cpSync('native/android/res', main + '/res', { recursive: true });
   js('scripts/widget-assets.mjs', 'android');
   if (existsSync('../icons/android')) cpSync('../icons/android', main + '/res', { recursive: true });
@@ -100,13 +100,13 @@ if (platform === 'android') {
     // Recreate both generated aliases on every sync, including pre-shortcuts projects.
     xml = xml.replace(/\s*<activity-alias android:name="\.Launcher(?:Simple|Original)"[^>]*>[\s\S]*?<\/activity-alias>/g, '');
     xml = xml.replace(/\s*<intent-filter>\s*<action android:name="android.intent.action.MAIN"\s*\/>\s*<category android:name="android.intent.category.LAUNCHER"\s*\/>\s*<\/intent-filter>/, '');
-    if (!xml.includes('android:scheme="com.a10mate.app"')) xml = xml.replace('</activity>', `
+    if (!xml.includes('android:scheme="com.mg4mate.app"')) xml = xml.replace('</activity>', `
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="com.a10mate.app" android:host="ha-auth" />
-                <data android:scheme="com.a10mate.app" android:host="widget" />
+                <data android:scheme="com.mg4mate.app" android:host="ha-auth" />
+                <data android:scheme="com.mg4mate.app" android:host="widget" />
             </intent-filter>
         </activity>`);
     const aliases = [['Simple', true, 'ic_launcher_simple', 'ic_launcher_simple'], ['Original', false, 'ic_launcher', 'ic_launcher_round']];
@@ -155,7 +155,7 @@ if (platform === 'android') {
       '        <receiver android:name=".WidgetDirectReceiver" android:exported="false" />\n    </application>');
     const widgets = ['Small', 'Medium', 'Large', 'WideMedium', 'WideLarge'].map((size, i) =>
       xml.includes('LeapWidget$' + size) ? '' :
-      `        <receiver android:name=".LeapWidget$${size}" android:label="A10 随行 ${['2×2','4×2','4×4','5×2','5×4'][i]}" android:exported="false">
+      `        <receiver android:name=".LeapWidget$${size}" android:label="MG4 随行 ${['2×2','4×2','4×4','5×2','5×4'][i]}" android:exported="false">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/leap_widget_${size.toLowerCase()}" />
         </receiver>`).filter(Boolean);
@@ -169,25 +169,25 @@ if (platform === 'android') {
   edit('android/app/build.gradle', source => {
     let gradle = source.replace(/versionName\s+"[^"]+"/, `versionName "${version}"`)
       .replace(/versionCode\s+\d+/, `versionCode ${buildNumber}`);
-    // 可选 release 签名：设置 A10_ANDROID_KEYSTORE 等环境变量后注入 signingConfigs.release；
+    // 可选 release 签名：设置 MG4_ANDROID_KEYSTORE 等环境变量后注入 signingConfigs.release；
     // 每次都先移除旧注入块，未设置环境变量时保持未签名 release。密钥与口令不要提交到仓库。
-    gradle = gradle.replace(/^[\t ]*\/\/ <a10-release-signing>[\s\S]*?\/\/ <\/a10-release-signing>\r?\n?/gm, '')
+    gradle = gradle.replace(/^[\t ]*\/\/ <mg4-release-signing>[\s\S]*?\/\/ <\/mg4-release-signing>\r?\n?/gm, '')
       .replace(/^[\t ]*signingConfig signingConfigs\.release\r?\n?/gm, '');
-    const keystore = process.env.A10_ANDROID_KEYSTORE;
+    const keystore = process.env.MG4_ANDROID_KEYSTORE;
     if (keystore) {
       const quote = value => "'" + String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
-      const storePassword = process.env.A10_ANDROID_KEYSTORE_PASSWORD ?? '';
+      const storePassword = process.env.MG4_ANDROID_KEYSTORE_PASSWORD ?? '';
       const block = [
-        '    // <a10-release-signing>',
+        '    // <mg4-release-signing>',
         '    signingConfigs {',
         '        release {',
         '            storeFile file(' + quote(resolve(keystore).replace(/\\/g, '/')) + ')',
         '            storePassword ' + quote(storePassword),
-        '            keyAlias ' + quote(process.env.A10_ANDROID_KEY_ALIAS ?? 'a10'),
-        '            keyPassword ' + quote(process.env.A10_ANDROID_KEY_PASSWORD ?? storePassword),
+        '            keyAlias ' + quote(process.env.MG4_ANDROID_KEY_ALIAS ?? 'mg4'),
+        '            keyPassword ' + quote(process.env.MG4_ANDROID_KEY_PASSWORD ?? storePassword),
         '        }',
         '    }',
-        '    // </a10-release-signing>',
+        '    // </mg4-release-signing>',
         '',
       ].join('\n');
       gradle = gradle.replace(/^([\t ]*)buildTypes\s*\{/m, (match, indent) => block.replace(/^/gm, indent) + match);

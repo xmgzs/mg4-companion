@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -60,7 +60,7 @@ public final class VehicleKeyService extends Service {
         } else builder = new Notification.Builder(this);
         Intent launch = new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent open = PendingIntent.getActivity(this, 0, launch, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        return builder.setContentTitle("A10 随行 蓝牙钥匙")
+        return builder.setContentTitle("MG4 随行 蓝牙钥匙")
             .setContentText("后台等待已授权车辆的蓝牙连接")
             .setSmallIcon(android.R.drawable.stat_sys_data_bluetooth).setContentIntent(open).setOngoing(true).build();
     }

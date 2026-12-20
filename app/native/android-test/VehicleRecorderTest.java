@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import static org.junit.Assert.*;
 
@@ -643,7 +643,7 @@ public class VehicleRecorderTest {
             await(() -> timeoutReminder(c) == null);
             LeapRecordingService resumed = (LeapRecordingService) field.get(null);
             c.startService(
-                new Intent(c, LeapRecordingService.class).setAction("com.a10mate.app.STOP_RECORDING"));
+                new Intent(c, LeapRecordingService.class).setAction("com.mg4mate.app.STOP_RECORDING"));
             await(() -> !LeapRecordingService.config(c).contains("binding"));
             // A late system callback must preserve a user's stop.
             InstrumentationRegistry.getInstrumentation().runOnMainSync(

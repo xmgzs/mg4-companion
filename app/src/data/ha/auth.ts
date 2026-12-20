@@ -10,7 +10,7 @@ interface AuthBridge {
 }
 const bridge = registerPlugin<AuthBridge>('LeapAuth');
 const key = 'leapmore.auth.pending';
-const nativeCallback = 'com.a10mate.app://ha-auth';
+const nativeCallback = 'com.mg4mate.app://ha-auth';
 interface Pending { server: string; client: string; redirect: string; state: string; verifier: string; at: number }
 let pendingNative: Pending | null = null;
 
@@ -92,7 +92,7 @@ export async function observeNativeCallback(onCallback: (url: URL) => void) {
     App.addListener('appUrlOpen', event => {
       if (!pendingNative) return;
       const callback = new URL(event.url);
-      if (callback.protocol !== 'com.a10mate.app:' || callback.hostname !== 'ha-auth') return;
+      if (callback.protocol !== 'com.mg4mate.app:' || callback.hostname !== 'ha-auth') return;
       if (import.meta.env.VITE_HA_CLIENT_ID) onCallback(callback);
       else void take();
     }),

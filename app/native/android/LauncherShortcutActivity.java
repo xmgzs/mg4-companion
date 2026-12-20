@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -10,7 +10,7 @@ public final class LauncherShortcutActivity extends Activity {
     static boolean isShortcut(Intent intent) {
         String url = intent.getDataString();
         return Intent.ACTION_VIEW.equals(intent.getAction()) && url != null &&
-            url.matches("com\\.a10mate\\.app://widget/launcher\\?action=(unlock|climate|walk|find)");
+            url.matches("com\\.mg4mate\\.app://widget/launcher\\?action=(unlock|climate|walk|find)");
     }
 
     @Override

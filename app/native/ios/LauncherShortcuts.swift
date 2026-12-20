@@ -11,11 +11,11 @@ extension SceneDelegate {
 
     @discardableResult
     func openLauncherShortcut(_ item: UIApplicationShortcutItem) -> Bool {
-        let prefix = "com.a10mate.app.launcher."
+        let prefix = "com.mg4mate.app.launcher."
         guard item.type.hasPrefix(prefix) else { return false }
         let action = String(item.type.dropFirst(prefix.count))
         guard ["unlock", "climate", "walk", "find"].contains(action),
-              let url = URL(string: "com.a10mate.app://widget/launcher?action=\(action)&request=\(UUID().uuidString)") else { return false }
+              let url = URL(string: "com.mg4mate.app://widget/launcher?action=\(action)&request=\(UUID().uuidString)") else { return false }
 
         // This proxy both notifies appUrlOpen and saves the launch URL for a
         // cold WebView. The app handles account selection and confirmation.

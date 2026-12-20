@@ -40,7 +40,7 @@ codesign --force --sign - --entitlements "$project/App/LeapMore.entitlements" "$
 codesign --verify --deep --strict "$app"
 for bundle in "$app" "$widget"; do
   codesign --display --xml --entitlements - "$bundle" > "$work/entitlements.plist"
-  test "$("$plist" -c 'Print :com.apple.security.application-groups:0' "$work/entitlements.plist")" = group.com.a10mate.app
+  test "$("$plist" -c 'Print :com.apple.security.application-groups:0' "$work/entitlements.plist")" = group.com.mg4mate.app
 done
 name="A10Companion-v$version-ios.ipa"
 # AppleDouble sidecars such as Payload/._App.app are mistaken for apps by sideloaders.

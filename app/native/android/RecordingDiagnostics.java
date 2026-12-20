@@ -1,4 +1,4 @@
-package com.a10mate.app;
+package com.mg4mate.app;
 
 import android.app.ActivityManager;
 import android.app.ApplicationExitInfo;
