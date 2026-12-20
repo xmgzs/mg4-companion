@@ -166,7 +166,6 @@ export function Mine({ showBack = true }: { showBack?: boolean }) {
       {m.vehicle && !m.expired ? <>
         <Row list icon="car" title="车辆管理" right={m.vehicles.length + ' 辆'} to="/vehicle-manage" keepOrigin />
         <Row list icon="palette" title="车辆外观" right={m.hasCustomPaint || m.simulated ? m.paint.name : '跟随车辆'} to="/appearance" keepOrigin />
-        <Row list icon="star" title="MG4 专区" right="专属" to="/a10" keepOrigin />
       </> : <Row list icon="key" title="车辆授权" to="/vehicle-access" keepOrigin />}
       <Row list icon="car" title="MG4 连接设置" right="数据接入" to="/mg4-connect" keepOrigin />
     </Section>
@@ -182,21 +181,25 @@ export function Mine({ showBack = true }: { showBack?: boolean }) {
     <Section title="帮助与支持">
       <Row list icon="file" title="故障诊断与导出" to="/states" keepOrigin />
       <Row list icon="shield" title="隐私与免责声明" to="/mine/privacy" keepOrigin />
-      <Row list icon="info" title="关于 A10 随行" to={aboutPath} keepOrigin />
+      <Row list icon="info" title="关于 MG4 随行" to={aboutPath} keepOrigin />
       {m.demo && <Row list icon="climatePresets" title="演示情景" onClick={() => setSheet('demo')} />}
     </Section>
-    <button type="button" className="logout-action" onClick={() => setSheet('logout')}>退出登录</button>
-    <p className="tiny muted settings-footer">A10 随行 是免费提供的非官方项目</p>
+    <button type="button" className="logout-action" onClick={() => setSheet('logout')}>{m.mode === 'mg4' ? '清除 MG4 凭证' : '退出登录'}</button>
+    <p className="tiny muted settings-footer">MG4 随行 是免费提供的非官方项目</p>
     {sheet === 'demo' && m.demo && <DemoSettings close={close} />}
-    {sheet === 'logout' && <Sheet title="退出登录？" close={close}><p className="confirm-desc">退出后需重新登录。本机的记录与设置会保留。</p>
-      <SheetButtons cancel={close} label="退出登录" action={() => { void m.logout().then(() => navigate('/login', { replace: true })).catch(() => setNote('退出失败，请重试。')); }} />{note && <p role="status">{note}</p>}</Sheet>}
+    {sheet === 'logout' && <Sheet title={m.mode === 'mg4' ? '清除 MG4 凭证？' : '退出登录？'} close={close}>
+      <p className="confirm-desc">{m.mode === 'mg4' ? '清除后需重新从名爵 APP 抓包配置 Token 与 VIN。本机的记录与设置会保留。' : '退出后需重新登录。本机的记录与设置会保留。'}</p>
+      <SheetButtons cancel={close} label={m.mode === 'mg4' ? '清除凭证' : '退出登录'} action={() => {
+        const next = m.mode === 'mg4' ? '/welcome' : '/login';
+        void m.logout().then(() => navigate(next, { replace: true })).catch(() => setNote(m.mode === 'mg4' ? '清除失败，请重试。' : '退出失败，请重试。'));
+      }} />{note && <p role="status">{note}</p>}</Sheet>}
   </div></>;
 }
 
 export function PrivacyPage() {
   return <SettingsPage title="隐私与免责声明" className="privacy-page">
     <Section title="免责声明">
-      <p>你自愿使用 A10 随行，请以车辆实际状态为准。因应用或第三方服务异常造成的损失，开发者不承担责任。因误操作或未核实车况造成的损失，由你承担相应责任。</p>
+      <p>你自愿使用 MG4 随行，请以车辆实际状态为准。因应用或第三方服务异常造成的损失，开发者不承担责任。因误操作或未核实车况造成的损失，由你承担相应责任。</p>
     </Section>
     <Section title="隐私说明">
       <p>应用经你授权读取车况，行程和充电记录保存在本机。使用位置服务时，相关服务商会收到必要的位置或查询信息。</p>

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { SettingsPage } from '../settings/SettingsPage';
 import { Icon } from '../../ui/Icon';
+import { useModelContext } from '../context';
 import {
-  useMg4Credentials, Mg4VehicleClient, Mg4ApiError, mapChargeStatus,
+  useMg4Credentials, Mg4VehicleClient, Mg4ApiError, mapChargeStatus, mg4VehicleOf,
 } from '../../data/mg4';
 import type { CarState } from '../../data/types';
 import './mg4.css';
@@ -17,6 +19,8 @@ function fmt(value: number | null | undefined, unit = '', digits = 0) {
 
 /** MG4 连接设置：录入抓包凭证、测试国内接口连通性、展示车况。仅个人自用。 */
 export function Mg4Connect() {
+  const model = useModelContext();
+  const navigate = useNavigate();
   const { credentials, loading, save, clear } = useMg4Credentials();
   const [token, setToken] = useState('');
   const [vin, setVin] = useState('');
@@ -41,7 +45,8 @@ export function Mg4Connect() {
     setError(''); setNotice('');
     try {
       await save({ token, vin, userId, pin });
-      setNotice('凭证已保存到系统安全存储。');
+      model.chooseMode('mg4');
+      navigate('/home', { replace: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : '保存失败');
     }
@@ -52,14 +57,7 @@ export function Mg4Connect() {
     if (!credentials) { setError('请先保存凭证。'); return; }
     setTesting(true);
     try {
-      const vehicle = {
-        id: 'mg4-' + credentials.vin.slice(-6),
-        vin: credentials.vin,
-        nickname: '我的 MG4',
-        model: '名爵 MG4',
-        year: 0,
-        source: 'live' as const,
-      };
+      const vehicle = mg4VehicleOf(credentials);
       const client = new Mg4VehicleClient(credentials, vehicle);
       const result = await client.getState(vehicle.id, 0, true);
       setState(result);
@@ -77,8 +75,10 @@ export function Mg4Connect() {
 
   async function onClear() {
     await clear();
+    if (model.mode === 'mg4') await model.logout();
     setState(null); setToken(''); setVin(''); setUserId(''); setPin('');
     setNotice('凭证已清除。');
+    navigate('/welcome', { replace: true });
   }
 
   return <SettingsPage title="MG4 连接" back="/mine" parent="我的" className="mg4-connect-page">

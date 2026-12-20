@@ -663,7 +663,7 @@ export function RecordsSource() {
   const iosRecording = supportsManualTrips();
   const haConnected = m.ha.connected && !m.ha.expired;
   const background = m.background;
-  const status = m.mode !== 'cloud' ? m.simulated ? '演示模式' : '未登录' :
+  const status = m.mode !== 'cloud' ? (m.mode === 'mg4' ? '只读模式' : m.simulated ? '演示模式' : '未登录') :
     m.expired ? '登录已过期' : !m.canSee('mileage') ? '未授权里程' : background.busy ? '切换中' :
     background.active ? '记录中' : iosRecording || background.supported ? '未运行' : '仅前台';
   function closeTariff() {

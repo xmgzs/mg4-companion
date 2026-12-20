@@ -132,7 +132,7 @@ export function Diagnostics({ platform }: { platform: string }) {
   }
   const explanation = m.expired ? '重新登录后可检测本车车模。' :
     m.mode === 'cloud' ? '选择已授权车辆后可检测本车车模。' : '登录零跑账号并选车后可检测本车车模。';
-  const source = m.simulated ? '本机演示' : m.mode === 'ha' ? 'Home Assistant' : m.mode === 'cloud' ? '零跑云' : '未登录';
+  const source = m.simulated ? '本机演示' : m.mode === 'ha' ? 'Home Assistant' : m.mode === 'mg4' ? 'MG4 只读接口' : m.mode === 'cloud' ? '零跑云' : '未登录';
   const recent = m.current.reportedAt || m.current.at;
   const state = !m.mode ? '尚未登录' : m.expired || m.mode === 'ha' && m.ha.expired ? '会话已失效' :
     !m.vehicle ? '未选择车辆' : m.scenario === 'offline' || m.mode === 'ha' && m.ha.error ? '连接中断' :

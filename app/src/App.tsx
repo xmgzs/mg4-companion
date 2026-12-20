@@ -190,7 +190,7 @@ function Screen() {
   // mount that form on back/restore once the user has entered a vehicle.
   const staleLogin = navigation === 'POP' && m.booted && m.mode && m.vehicle && !m.expired &&
     ['/welcome', '/login', '/login/code', '/subaccount'].includes(path);
-  const publicRoutes = [...authRoutes, '/vehicle-access', '/states'];
+  const publicRoutes = [...authRoutes, '/vehicle-access', '/states', '/mg4-connect'];
   const main = m.booted && !m.expired && m.vehicle && tab >= 0;
   useAndroidBack(!!main);
   const diagnosticViewer = path === '/states' && new URLSearchParams(location.search).get('check') === '3d';

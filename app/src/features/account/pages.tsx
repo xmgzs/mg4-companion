@@ -209,6 +209,7 @@ export function Login() {
     </form>
     <div className="login-alternatives">
       <span className="login-other">其他方式</span>
+      <button className="link" disabled={!!busy} onClick={() => { navigate('/mg4-connect', { replace: true }); }}><Icon name="car" size={19} />连接 MG4（国内版）</button>
       <button className="link" disabled={!!busy} onClick={() => { model.chooseMode('demo'); navigate('/vehicles', { replace: true }); }}><Icon name="car" size={19} />使用演示账号</button>
       <button className="link" disabled={!!busy} onClick={() => { model.chooseMode('ha'); navigate('/ha'); }}><Icon name="home" size={18} />连接 Home Assistant</button>
       {canResume && !(model.mode === 'cloud' && model.expired) && <button className="link resume-login" disabled={!!busy} onClick={() => void resumeCloud()}>继续使用已登录账号</button>}

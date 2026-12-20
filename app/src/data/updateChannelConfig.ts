@@ -17,8 +17,8 @@ const generatedPublicKeySpki = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoQrV
 // </public-key>
 
 const env = import.meta.env;
-const repository = String(env.VITE_UPDATE_REPOSITORY ?? 'xmgzs/a10-companion').trim();
-const giteeRepository = String(env.VITE_UPDATE_GITEE_REPOSITORY ?? 'wwl716/a10-companion').trim();
+const repository = String(env.VITE_UPDATE_REPOSITORY ?? 'YOUR_GITHUB_OWNER/mg4-companion').trim();
+const giteeRepository = String(env.VITE_UPDATE_GITEE_REPOSITORY ?? 'YOUR_GITEE_OWNER/mg4-companion').trim();
 const branch = String(env.VITE_UPDATE_BRANCH ?? 'main').trim();
 // 主清单源：Gitee（国内访问快），备用：GitHub raw + gh-proxy 镜像
 const giteeManifest = 'https://gitee.com/' + giteeRepository + '/raw/' + branch + '/latest.json';

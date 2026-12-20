@@ -4,7 +4,7 @@ export type { Mg4VehicleStatus, Mg4ErrorKind } from './api.ts';
 export { mapMg4State, mapChargeStatus } from './mapState.ts';
 export {
   loadCredentials, saveCredentials, clearCredentials,
-  normalizeVin, validVin, validToken, canReadState,
+  normalizeVin, validVin, validToken, canReadState, mg4VehicleOf,
 } from './credentials.ts';
 export type { Mg4Credentials } from './credentials.ts';
 export { useMg4Credentials } from './useMg4Credentials.ts';

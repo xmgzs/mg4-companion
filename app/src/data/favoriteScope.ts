@@ -4,6 +4,7 @@ import md5 from 'blueimp-md5';
 export function favoriteScope(mode: string | null, cloudKey: string, haScope: string | undefined, vin: string, vehicleId: string) {
   const parts = mode === 'cloud' && cloudKey ? ['cloud', cloudKey] :
     mode === 'ha' && haScope && vin ? ['ha', haScope, vin] :
+    mode === 'mg4' && vehicleId ? ['mg4', vehicleId] :
     mode === 'demo' && vehicleId ? ['demo', vehicleId] : null;
   return parts ? md5(JSON.stringify(parts)) : '';
 }

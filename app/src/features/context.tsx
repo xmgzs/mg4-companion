@@ -43,8 +43,9 @@ import { vehicleBatteryPacks } from '../data/batteryPacks';
 import { usePowertrain } from './vehicle/usePowertrain';
 import { displayedRange } from '../data/powertrain';
 import type { VehicleEnergySettings } from '../data/vehicleEnergy';
+import { Mg4VehicleClient, clearCredentials as clearMg4Credentials, mg4VehicleOf, useMg4Credentials } from '../data/mg4';
 
-export type Mode = 'demo' | 'cloud' | 'ha';
+export type Mode = 'demo' | 'cloud' | 'ha' | 'mg4';
 export type Scenario = 'normal' | 'stale' | 'offline' | 'pending';
 export type ChargeState = CarState['charging'];
 
@@ -95,7 +96,9 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
   const qc = useQueryClient();
   const [mode, setMode] = useSetting<Mode | null>('mode', null);
   const [cloud, setCloud] = useState<LiveVehicles | null>(null);
-  const [booted, setBooted] = useState(mode !== 'cloud');
+  const { credentials: mg4Credentials, loading: mg4Loading } = useMg4Credentials();
+  const mg4Vehicle = useMemo(() => mg4Credentials ? mg4VehicleOf(mg4Credentials) : undefined, [mg4Credentials]);
+  const [booted, setBooted] = useState(mode !== 'cloud' && mode !== 'mg4');
   const [cloudExpired, setCloudExpired] = useState(false);
   const [vehicleId, setVehicleId] = useSetting('activeVehicle', '');
   const [names, setNames] = useSetting<Record<string, string>>('names.v2', {});
@@ -150,6 +153,12 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
     root.dataset.accent = themeAccent;
   }, [colorScheme, themeAccent]);
   useEffect(() => {
+    if (mode === 'mg4') {
+      if (mg4Loading) return;
+      if (mg4Credentials) setBooted(true);
+      else { setBooted(true); setMode(null); }
+      return;
+    }
     if (mode !== 'cloud' || cloud) { setBooted(true); return; }
     let live = true, delay = 1000;
     let timer: ReturnType<typeof setTimeout>;
@@ -167,12 +176,17 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
     }
     void restore();
     return () => { live = false; clearTimeout(timer); };
-  }, [mode, cloud]);
-  const client = useMemo(() => mode === 'cloud' && cloud ? cloudClient(cloud) : null, [mode, cloud]);
-  const profileScope = mode === 'cloud' && cloud ? 'cloud:' + cloud.account.userId : mode ?? 'local';
+  }, [mode, cloud, mg4Loading, mg4Credentials, setMode]);
+  const mg4Client = useMemo(() => mode === 'mg4' && mg4Credentials && mg4Vehicle
+    ? new Mg4VehicleClient(mg4Credentials, mg4Vehicle) : null, [mode, mg4Credentials, mg4Vehicle]);
+  const client = useMemo<LiveVehicleClient | null>(() => mode === 'mg4'
+    ? mg4Client as unknown as LiveVehicleClient | null
+    : mode === 'cloud' && cloud ? cloudClient(cloud) : null, [mode, cloud, mg4Client]);
+  const profileScope = mode === 'mg4' && mg4Credentials ? 'mg4:' + mg4Credentials.vin
+    : mode === 'cloud' && cloud ? 'cloud:' + cloud.account.userId : mode ?? 'local';
   const cloudVehicles = useQuery({
     queryKey: ['cloud', 'vehicles', cloud?.deviceId, cloud?.account.userId],
-    enabled: !!client, networkMode: 'always', queryFn: async ({ signal }) => {
+    enabled: !!client && mode !== 'mg4', networkMode: 'always', queryFn: async ({ signal }) => {
       try { return await readCloudVehicle(signal, vehicleClient => vehicleClient.getVehicles()); }
       catch (error) { if (!signal.aborted) rememberFailure(profileScope, 'list', error); throw error; }
     }, retry: (failures, error) => failures < 1 && !(error instanceof CloudSessionExpired) && !vehicleCredentialsRejected(error) && !(error instanceof CloudRateLimited), staleTime: 60_000,
@@ -181,18 +195,22 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
   useEffect(() => {
     if (mode === 'cloud' && cloud && cloudVehicles.data) void rememberCloudVehicles(cloud, cloudVehicles.data).catch(() => {});
   }, [mode, cloud, cloudVehicles.data]);
-  const vehicles = mode === 'cloud' ? cloudVehicles.data ?? cloud?.vehicles ?? [] : mode === 'ha' ? [haVehicle] : debug.account === 'empty' ? [] : demoVehicles;
-  const vehicle = vehicles.find(v => v.id === vehicleId);
+  const vehicles = mode === 'mg4' ? (mg4Vehicle ? [mg4Vehicle] : [])
+    : mode === 'cloud' ? cloudVehicles.data ?? cloud?.vehicles ?? [] : mode === 'ha' ? [haVehicle] : debug.account === 'empty' ? [] : demoVehicles;
+  const vehicle = vehicles.find(v => v.id === vehicleId) ?? (mode === 'mg4' ? vehicles[0] : undefined);
   const currentId = vehicle?.id ?? '';
   const sharedBase = vehicle?.shared === true;
-  const grants = mode === 'demo' && !sharedBase ? debug.grants : sharedBase ? vehicle.grants ?? { control: false, location: false, mileage: false } : allGrants;
+  const grants = mode === 'mg4' ? { control: false, location: true, mileage: false }
+    : mode === 'demo' && !sharedBase ? debug.grants : sharedBase ? vehicle.grants ?? { control: false, location: false, mileage: false } : allGrants;
   const expired = mode === 'cloud' ? cloudExpired : mode === 'demo' && debug.account === 'expired';
   const checkInScope = mode === 'demo' ? 'demo' : mode === 'cloud' && cloud ? profileScope : '';
   const autoCheckIn = useAutoCheckIn(checkInScope, cloud?.account.userId ?? '',
-    booted && !expired && !widgetControl && (mode === 'demo' || Capacitor.isNativePlatform()));
-  const cloudKey = cloud && currentId ? cloud.account.userId + ':' + currentId : '';
+    booted && !expired && !widgetControl && (mode === 'demo' || mode === 'cloud' && Capacitor.isNativePlatform()));
+  const cloudKey = mode === 'mg4' && currentId ? 'mg4:' + currentId
+    : cloud && currentId ? cloud.account.userId + ':' + currentId : '';
   const [controlFeedback, setControlFeedback] = useState<{ key: string; items: ConfirmedControl[] }>();
-  const vinScope = (car: Vehicle | undefined) => cloud && car?.vin ? JSON.stringify([cloud.account.userId, car.vin.toUpperCase()]) : '';
+  const vinScope = (car: Vehicle | undefined) => mode === 'mg4' && car?.vin ? 'mg4:' + car.vin.toUpperCase()
+    : cloud && car?.vin ? JSON.stringify([cloud.account.userId, car.vin.toUpperCase()]) : '';
   const operationScope = vinScope(vehicle);
   const stateIdentityKey = ['cloud', 'state-identity', operationScope] as const;
   const stateIdentity = useQuery({ queryKey: stateIdentityKey, enabled: mode === 'cloud' && !!operationScope && !expired,
@@ -208,7 +226,7 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
   const controlFeedbackKey = mode === 'cloud' && !expired && operationScope ? JSON.stringify([cloudKey, operationScope]) : '';
   const usesPhone = sourceUsesPhone(source);
   const usesHA = sourceUsesHA(source);
-  const readCloudHistory = !widgetControl && !!client && !!cloudKey && grants.mileage && !expired;
+  const readCloudHistory = mode !== 'mg4' && !widgetControl && !!client && !!cloudKey && grants.mileage && !expired;
   const recordCloud = readCloudHistory && usesPhone;
   const recordingName = names[favoriteScope(mode, cloudKey, undefined, '', currentId)] || vehicle?.nickname || '我的车辆';
   const manualTrip = useIOSTripRecording(booted && !widgetControl, mode === 'cloud' && usesPhone && !expired,
@@ -243,6 +261,11 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
   });
   const nativeSampling = manualTrip.state?.ownsSampling === true || background.active;
   async function readCloudVehicle<T>(signal: AbortSignal, read: (vehicleClient: LiveVehicleClient, afterCredentialRenewal: boolean) => Promise<T>, retryTransient = false) {
+    if (mode === 'mg4') {
+      if (!client) throw new CloudSessionExpired();
+      signal.throwIfAborted();
+      return read(client, false);
+    }
     const session = cloud!;
     let active = session;
     let vehicleClient = client!;
@@ -269,6 +292,7 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
     }
   }
   async function controlClient(force = false) {
+    if (mode === 'mg4') throw new Error('MG4 当前版本仅支持只读车况，远程控车未开放。');
     if (!cloud) throw new CloudSessionExpired();
     const session = await loadCloudSession(force, undefined, cloud.car.accessToken, cloud);
     if (!session) throw new CloudSessionExpired();
@@ -296,7 +320,7 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
     void qc.invalidateQueries({ queryKey: ['cloud', 'charge-plan', cloudKey] });
   }
   const stateQueryKey = ['cloud', 'state', cloudKey] as const;
-  const stateEnabled = !!currentId && mode === 'cloud' && !!client && !expired && !nativeSampling;
+  const stateEnabled = !!currentId && (mode === 'cloud' || mode === 'mg4') && !!client && !expired && !nativeSampling;
   const recovery = useMemo(() => ({ deadline: 0 }), [cloudKey]);
   const homeRecovery = useRef(false);
   useLayoutEffect(() => {
@@ -448,8 +472,9 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
     const result = await cloudState.refetch({ cancelRefetch: false });
     return result.isSuccess ? result.data : undefined;
   }
-  const powertrainInfo = usePowertrain(mode === 'cloud' ? operationScope : '', vehicle, mode === 'cloud' ? cloudState.data : undefined);
-  const batteryType = mode === 'cloud' && powertrainInfo.reason !== 'no-fuel-range-evidence' ? powertrainInfo.type : undefined;
+  const powertrainInfo = usePowertrain(mode === 'cloud' || mode === 'mg4' ? operationScope : '', vehicle,
+    mode === 'cloud' || mode === 'mg4' ? cloudState.data : undefined);
+  const batteryType = (mode === 'cloud' || mode === 'mg4') && powertrainInfo.reason !== 'no-fuel-range-evidence' ? powertrainInfo.type : undefined;
   const batteryPacks = useMemo(() => vehicleBatteryPacks(vehicle, batteryType), [vehicle, batteryType]);
   function vehicleEnergyScope(car: Vehicle | undefined) {
     if (!car) return '';
@@ -695,6 +720,11 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
   const tireAlerts = current.tires.map(pressure => pressure !== null && (pressure < tireRange.min || pressure > tireRange.max));
 
   async function logout() {
+    if (mode === 'mg4') {
+      await clearMg4Credentials();
+      qc.setQueryData(['mg4', 'credentials'], null);
+      qc.removeQueries({ queryKey: ['mg4'] });
+    }
     if (mode === 'cloud') {
       if (hasBackgroundRecorder()) await recorder.stop({ reason: 'scope-change' });
       await clearCloud();
@@ -716,13 +746,16 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
     setCloud(next === 'cloud' ? session ?? null : null);
     setCloudExpired(false);
     setMode(next);
-    const nextVehicles = next === 'cloud' ? session?.vehicles ?? [] : next === 'ha' ? [haVehicle] : demoVehicles;
-    if (!nextVehicles.some(v => v.id === vehicleId)) setVehicleId(next === 'ha' ? haVehicle.id : '');
+    const nextVehicles = next === 'cloud' ? session?.vehicles ?? [] : next === 'ha' ? [haVehicle]
+      : next === 'mg4' ? (mg4Vehicle ? [mg4Vehicle] : []) : demoVehicles;
+    if (!nextVehicles.some(v => v.id === vehicleId)) {
+      setVehicleId(next === 'ha' ? haVehicle.id : next === 'mg4' ? (mg4Vehicle?.id ?? '') : '');
+    }
     if (next === 'ha') setSource('ha');
     else if (next === 'demo') setDebug(normalDemo);
   }
   async function refresh(notify = false) {
-    if (mode === 'cloud' && client && !expired) {
+    if ((mode === 'cloud' || mode === 'mg4') && client && !expired) {
       const result = await cloudState.refetch({ cancelRefetch: false });
       if (notify && !(result.error instanceof CloudSessionExpired)) {
         setToast(result.error ? failureLabels[failureFacts(result.error).kind] + (result.data ? '，显示上次车况' : '，暂无车况') : (result.data?.reportedAt ?? result.data?.updatedAt) === vehicleReport ? '已查询，车辆暂无新上报' : '车况已更新');
@@ -737,7 +770,7 @@ function useModel(widgetControl: boolean, setToast: (notice: Notice) => void) {
     else if (mode === 'ha' && notify) setToast('请登录零跑账号查看实时车况。');
   }
   async function refreshVehicles() {
-    if (!client) { await refresh(); return; }
+    if (!client || mode === 'mg4') { await refresh(); return; }
     const result = await cloudVehicles.refetch({ cancelRefetch: false });
     if (result.error) throw result.error;
   }

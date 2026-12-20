@@ -16,6 +16,8 @@ const secureStore = () => import('../../platform/secure.ts');
 
 const KEY = 'mg4-credentials';
 
+import type { Vehicle } from '../types.ts';
+
 export interface Mg4Credentials {
   token: string;
   vin: string;
@@ -66,4 +68,18 @@ export async function clearCredentials(): Promise<void> {
 /** 凭证是否足以发起只读车况请求。 */
 export function canReadState(credentials: Mg4Credentials | null): credentials is Mg4Credentials {
   return !!credentials && validToken(credentials.token) && validVin(credentials.vin);
+}
+
+/** 由凭证构造用于适配层的 Vehicle 描述。 */
+export function mg4VehicleOf(credentials: Pick<Mg4Credentials, 'vin'>): Vehicle {
+  const vin = normalizeVin(credentials.vin);
+  return {
+    id: 'mg4-' + vin.slice(-6),
+    vin,
+    nickname: '我的 MG4',
+    model: '名爵 MG4',
+    year: 0,
+    declaredPowertrain: 'bev',
+    source: 'live',
+  };
 }
