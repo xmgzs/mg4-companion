@@ -1,0 +1,29 @@
+# 依赖与构建产物
+app/node_modules/
+app/dist/
+app/android/
+app/ios/
+app/openharmony/
+app/.vite-cache/
+app/public/assets/
+app/car3d-demo/
+app/public/viewer/.gen/
+
+# 更新通道密钥（只保存在发布设备本地）
+tools/update-channel/secrets/
+*.pem
+*.p12
+*.keystore
+*.jks
+
+# 安装包与签名产物
+*.apk
+*.aab
+*.ipa
+*.hap
+updates/*.apk
+
+# 其他
+.DS_Store
+Thumbs.db
+*.log

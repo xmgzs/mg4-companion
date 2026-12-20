@@ -1,0 +1,102 @@
+.mg4-connect-page .mg4-intro,
+.mg4-connect-page .mg4-form,
+.mg4-connect-page .mg4-result { margin-bottom: 14px; }
+
+.mg4-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text2);
+}
+
+.mg4-note code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--card-2);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+.mg4-field {
+  display: block;
+  margin-top: 12px;
+}
+
+.mg4-field > span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.mg4-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-2);
+  color: var(--text);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.mg4-field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.mg4-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.mg4-actions .btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+}
+
+.mg4-ok {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--ok, #1a9d5a);
+}
+
+.mg4-error {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--danger, #d9363e);
+}
+
+.mg4-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.mg4-grid > div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card-2);
+}
+
+.mg4-grid span {
+  display: block;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.mg4-grid b {
+  display: block;
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.mg4-disclaimer {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
